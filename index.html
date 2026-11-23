@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Baristi Rosarito Menú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Merriweather:wght@700;900&family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: dos puertas arriba (Bagels / Mixología); cada sección toma la identidad de su menú impreso:
+   bagels = crema, azul marino y naranja; mixología = negro y dorado (siempre oscuro, por diseño). */
+:root {
+  --bg: #f8efe0;
+  --fg: #18213a;
+  --muted: #5a5f6e;
+  --line: #e4d6bd;
+  --card: #fffaf1;
+  --accent: #cf6a2e;
+  --accent-fg: #ffffff;
+  --head: #18213a;
+  --head-fg: #f8efe0;
+  --f-display: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --f-body: "Quicksand", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121829; --fg: #f3e9d8; --muted: #a9adba; --line: #2a3350; --card: #1a2238;
+    --accent: #e8844a; --accent-fg: #121829; --head: #f3e9d8; --head-fg: #121829;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121829; --fg: #f3e9d8; --muted: #a9adba; --line: #2a3350; --card: #1a2238;
+  --accent: #e8844a; --accent-fg: #121829; --head: #f3e9d8; --head-fg: #121829;
+  color-scheme: dark;
+}
+/* Mixología: negro y dorado en cualquier tema */
+body[data-view="mixologia"] {
+  --bg: #0c0b0a; --fg: #f4ede1; --muted: #a8a093; --line: #3a3226; --card: #16140f;
+  --accent: #e3a94b; --accent-fg: #0c0b0a; --head: #e3a94b; --head-fg: #0c0b0a;
+  --f-display: "Merriweather", Georgia, serif;
+  --f-body: "Inter", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 22px 48px;
+  transition: background .3s, color .3s;
+}
+.wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+
+header { display: flex; flex-direction: column; gap: 2px; }
+.eyebrow { font-family: "Inter", system-ui, sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.brand { font-family: "Merriweather", Georgia, serif; font-weight: 900; font-size: 2rem; line-height: 1.1; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.door {
+  appearance: none; border: 2px solid var(--line); background: var(--card); color: var(--fg);
+  border-radius: 18px; padding: 16px; text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 8px; font: inherit;
+  transition: border-color .2s, transform .2s, background .2s;
+}
+.door:hover { transform: translateY(-2px); }
+.door:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.door svg { width: 40px; height: 40px; color: var(--accent); }
+.door .t { font-weight: 700; font-size: 1.15rem; line-height: 1.15; }
+.door[data-k="bagels"] .t { font-family: "Lilita One", system-ui, sans-serif; font-weight: 400; font-size: 1.3rem; letter-spacing: .01em; }
+.door[data-k="mixologia"] .t { font-family: "Merriweather", Georgia, serif; }
+.door .s { font-size: .82rem; color: var(--muted); font-family: "Inter", system-ui, sans-serif; }
+.door[aria-selected="true"] { border-color: var(--accent); }
+
+.section-head { display: flex; flex-direction: column; gap: 4px; }
+.section-head h2 { font-family: var(--f-display); font-size: 2rem; line-height: 1.05; margin: 0; letter-spacing: .005em; text-wrap: balance; }
+body[data-view="mixologia"] .section-head h2 { text-transform: uppercase; font-weight: 900; font-size: 1.7rem; }
+.section-head p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+/* Bases de bagel */
+.bases { background: var(--head); color: var(--head-fg); border-radius: 22px; padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.bases h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.3rem; margin: 0; text-align: center; letter-spacing: .02em; }
+.base-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.base { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; }
+.base canvas { width: 100%; max-width: 72px; aspect-ratio: 1; }
+.base b { font-family: var(--f-display); font-weight: 400; font-size: .95rem; line-height: 1.1; letter-spacing: .02em; }
+.base small { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 99px; background: var(--accent); color: var(--accent-fg); }
+.base small.extra { background: transparent; border: 1.5px solid currentColor; color: inherit; }
+.base .note { font-size: .68rem; font-weight: 700; line-height: 1.2; opacity: .85; }
+
+/* Bloques de carta */
+.block { border: 2px solid var(--fg); border-radius: 22px; padding: 18px 18px 8px; display: flex; flex-direction: column; background: var(--card); }
+body[data-view="mixologia"] .block { border: 0; border-radius: 0; background: transparent; padding: 0; }
+.block-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.block-head h3 { font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; line-height: 1.05; margin: 0; min-width: 0; }
+body[data-view="mixologia"] .block-head { border-bottom: 2px solid var(--accent); padding-bottom: 6px; margin-bottom: 0; }
+body[data-view="mixologia"] .block-head h3 { color: var(--accent); font-weight: 900; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .01em; }
+.badge { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; font-family: var(--f-display); font-size: 1.35rem; font-variant-numeric: tabular-nums; transform: rotate(-6deg); }
+
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 10px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.item:last-child { border-bottom: 0; }
+.name { font-weight: 700; font-size: 1.08rem; min-width: 0; }
+.name em { font-style: normal; font-weight: 500; color: var(--muted); font-size: .9rem; }
+body[data-view="mixologia"] .name { font-family: "Merriweather", Georgia, serif; font-size: 1rem; }
+.price { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+.desc { grid-column: 1 / -1; color: var(--muted); font-size: .95rem; font-weight: 500; }
+
+.mix-grid { display: flex; flex-direction: column; gap: 26px; }
+.foot { text-align: center; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-family: "Inter", system-ui, sans-serif; border-top: 1px solid var(--line); padding-top: 14px; margin: 0; }
+
+/* Portada: solo el logo y los dos cuadros */
+.logo { display: none; }
+body[data-view="home"] {
+  --bg: #0c0b0a; --fg: #f4ede1; --muted: #a8a093; --line: #3a3226; --card: rgba(22,20,15,.82);
+  --accent: #e3a94b; --accent-fg: #0c0b0a; color-scheme: dark;
+}
+body[data-view="home"] .wrap { min-height: calc(100svh - 70px); justify-content: center; gap: 36px; position: relative; z-index: 1; }
+
+/* Fondo temático: mitad bagels (azul marino) y mitad bar (negro), dibujos en naranja, cortadas en diagonal */
+.home-bg { display: none; position: fixed; inset: 0; z-index: 0; }
+body[data-view="home"] .home-bg { display: block; }
+.home-bg::before, .home-bg::after { content: ""; position: absolute; inset: 0; }
+.home-bg::before {
+  background-color: #18213a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e8844a' stroke-width='3' opacity='.45'%3E%3Cellipse cx='30' cy='30' rx='16' ry='12'/%3E%3Cellipse cx='30' cy='29' rx='5' ry='3.5'/%3E%3Cellipse cx='90' cy='88' rx='16' ry='12' transform='rotate(-20 90 88)'/%3E%3Cellipse cx='90' cy='87' rx='5' ry='3.5'/%3E%3C/g%3E%3Cg fill='%23e8844a' opacity='.35'%3E%3Ccircle cx='85' cy='25' r='2'/%3E%3Ccircle cx='95' cy='35' r='1.5'/%3E%3Ccircle cx='25' cy='90' r='2'/%3E%3Ccircle cx='38' cy='100' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+.home-bg::after {
+  background-color: #0c0b0a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e8844a' stroke-width='2.5' stroke-linejoin='round' opacity='.4'%3E%3Cpath d='M15 20h30L30 38zM30 38v14M22 53h16'/%3E%3Cpath d='M80 70c0 12 6 18 10 18s10-6 10-18zM90 88v14M83 103h14'/%3E%3C/g%3E%3Cg fill='%23e8844a' opacity='.4'%3E%3Ccircle cx='90' cy='25' r='2'/%3E%3Ccircle cx='100' cy='32' r='1.5'/%3E%3Ccircle cx='20' cy='85' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+  clip-path: polygon(0 58%, 100% 34%, 100% 100%, 0 100%);
+}
+
+body[data-view="home"] .logo { display: flex; flex-direction: column; align-items: center; gap: 8px; align-self: center; background: #0c0b0a; border: 3px solid #e8844a; border-radius: 26px; padding: 26px 30px 22px; box-shadow: 0 18px 40px rgba(0,0,0,.35); max-width: 100%; }
+.logo-main { font-family: "Merriweather", Georgia, serif; font-weight: 900; font-size: clamp(2.6rem, 13vw, 4.6rem); letter-spacing: .08em; line-height: 1; color: #ffffff; }
+.logo-sub { font-family: "Inter", system-ui, sans-serif; font-weight: 600; font-size: .9rem; letter-spacing: .5em; text-transform: uppercase; color: #e8844a; padding-left: .5em; }
+
+/* En la portada, cada cuadro lleva los colores de su menú */
+body[data-view="home"] .door { box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+body[data-view="home"] .door[data-k="bagels"] { background: #18213a; color: #ffffff; border-color: #e8844a; }
+body[data-view="home"] .door[data-k="bagels"] svg { color: #e8844a; }
+body[data-view="home"] .door[data-k="bagels"] .s { color: #b9bfd0; }
+body[data-view="home"] .door[data-k="mixologia"] { background: #0c0b0a; color: #ffffff; border-color: #e8844a; }
+body[data-view="home"] .door[data-k="mixologia"] svg { color: #e8844a; }
+body[data-view="home"] .door[data-k="mixologia"] .s { color: #a8a093; }
+.logo img { max-width: min(320px, 80%); height: auto; }
+body[data-view="home"] .topbar, body[data-view="home"] #panel, body[data-view="home"] .foot { display: none; }
+body:not([data-view="home"]) .doors { display: none; }
+.topbar { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; }
+.back { appearance: none; font: inherit; font-family: "Inter", system-ui, sans-serif; font-weight: 600; font-size: .9rem; color: var(--fg); background: var(--card); border: 2px solid var(--line); border-radius: 99px; padding: 8px 16px; cursor: pointer; }
+.back:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mini-brand { font-family: "Merriweather", Georgia, serif; font-weight: 900; font-size: .95rem; letter-spacing: .04em; }
+
+/* Portada: pantalla partida en dos secciones, cada una abre su menú */
+.home { display: none; }
+body[data-view="home"] { overflow: hidden; }
+body[data-view="home"] .wrap { display: none; }
+body[data-view="home"] .home { display: grid; grid-template-rows: 1fr 1fr; position: fixed; inset: 0; z-index: 5; }
+.half { position: relative; display: flex; align-items: center; justify-content: center; text-decoration: none; text-align: center;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.half-bagels { background-color: #18213a; color: #ffffff; padding-top: env(safe-area-inset-top, 0px); padding-bottom: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e8844a' stroke-width='3' opacity='.3'%3E%3Cellipse cx='30' cy='30' rx='16' ry='12'/%3E%3Cellipse cx='30' cy='29' rx='5' ry='3.5'/%3E%3Cellipse cx='90' cy='88' rx='16' ry='12' transform='rotate(-20 90 88)'/%3E%3Cellipse cx='90' cy='87' rx='5' ry='3.5'/%3E%3C/g%3E%3C/svg%3E"); }
+.half-mix { background-color: #0c0b0a; color: #ffffff; padding-bottom: env(safe-area-inset-bottom, 0px); padding-top: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e8844a' stroke-width='2.5' stroke-linejoin='round' opacity='.3'%3E%3Cpath d='M15 20h30L30 38zM30 38v14M22 53h16'/%3E%3Cpath d='M80 70c0 12 6 18 10 18s10-6 10-18zM90 88v14M83 103h14'/%3E%3C/g%3E%3C/svg%3E"); }
+.half-inner { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.half-kicker { font-family: "Inter", system-ui, sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #e8844a; }
+.half-title { font-size: clamp(2rem, 9vw, 3rem); line-height: 1.05; text-wrap: balance; }
+.half-bagels .half-title { font-family: "Lilita One", system-ui, sans-serif; letter-spacing: .01em; }
+.half-mix .half-title { font-family: "Merriweather", Georgia, serif; font-weight: 900; }
+.half-go { font-family: "Inter", system-ui, sans-serif; font-weight: 600; font-size: .9rem; color: #ffffff; border: 2px solid #e8844a; border-radius: 99px; padding: 8px 18px; transition: background .2s, color .2s; }
+.half:hover .half-go, .half:focus-visible .half-go { background: #e8844a; color: #0c0b0a; }
+.half:focus-visible { outline: 3px solid #e8844a; outline-offset: -6px; }
+.seal { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #0c0b0a; border: 3px solid #e8844a; border-radius: 99px; padding: 10px 26px; display: flex; flex-direction: column; align-items: center; pointer-events: none; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.seal b { font-family: "Merriweather", Georgia, serif; font-weight: 900; font-size: 1.35rem; letter-spacing: .1em; color: #ffffff; line-height: 1.1; }
+.seal small { font-family: "Inter", system-ui, sans-serif; font-weight: 600; font-size: .6rem; letter-spacing: .4em; padding-left: .4em; text-transform: uppercase; color: #e8844a; }
+.doors { display: none !important; }
+
+@media (max-width: 380px) {
+  .doors { grid-template-columns: 1fr; }
+  .base-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { body, .door { transition: none; } .door:hover { transform: none; } }
+</style>
+
+<nav class="home" aria-label="Elige tu menú">
+  <a class="half half-bagels" href="#bagels">
+    <span class="half-inner">
+      <span class="half-kicker">Desayunos y antojos</span>
+      <span class="half-title">Menú de Bagels</span>
+      <span class="half-go">Ver menú →</span>
+    </span>
+  </a>
+  <a class="half half-mix" href="#mixologia">
+    <span class="half-inner">
+      <span class="half-kicker">Vinos · Cócteles · Cervezas</span>
+      <span class="half-title">Menú de Mixología</span>
+      <span class="half-go">Ver menú →</span>
+    </span>
+  </a>
+  <span class="seal" aria-label="Baristi Rosarito"><b>BARISTI</b><small>Rosarito</small></span>
+</nav>
+<div class="wrap">
+  <div class="logo" id="logo" aria-label="Baristi Rosarito">
+    <!-- Reemplazar por la imagen del logo cuando esté disponible -->
+    <span class="logo-main">BARISTI</span>
+    <span class="logo-sub">Rosarito</span>
+  </div>
+
+  <header class="topbar">
+    <button class="back" id="back" type="button">← Menús</button>
+    <span class="mini-brand">Baristi Rosarito</span>
+  </header>
+
+  <nav class="doors" role="tablist" aria-label="Menús">
+    <button class="door" id="tab-bagels" data-k="bagels" role="tab" aria-controls="panel" aria-selected="true">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><ellipse cx="24" cy="24" rx="19" ry="15"/><ellipse cx="24" cy="23" rx="6" ry="4"/><g fill="currentColor" stroke="none"><circle cx="14" cy="17" r="1.4"/><circle cx="31" cy="14" r="1.4"/><circle cx="36" cy="25" r="1.4"/><circle cx="20" cy="32" r="1.4"/><circle cx="12" cy="27" r="1.4"/></g></svg>
+      <span class="t">Menú de Bagels</span>
+      <span class="s">Con proteína o con cream cheese</span>
+    </button>
+    <button class="door" id="tab-mixologia" data-k="mixologia" role="tab" aria-controls="panel" aria-selected="false">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h32L24 27z"/><path d="M24 27v13M15 41h18"/><circle cx="35" cy="9" r="5"/></svg>
+      <span class="t">Menú de Mixología</span>
+      <span class="s">Vinos, cócteles, cervezas y destilados</span>
+    </button>
+  </nav>
+
+  <main id="panel" role="tabpanel"></main>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script>
+const BASES = [
+  { name: "Natural", dough: "#e2a85a", crust: "#b8752c" },
+  { name: "Parmesano", tag: "Salado", dough: "#e3b25c", crust: "#b97a2a", topping: "cheese" },
+  { name: "Canela con pasas", tag: "Dulce", dough: "#b5783f", crust: "#7f4a22", topping: "raisins" },
+  { name: "Semillas & especias", tag: "+$15", extra: true, note: "High protein · Low carb", dough: "#b98b52", crust: "#8a6234", topping: "seeds" },
+];
+
+const BAGELS = [
+  { title: "Bagel con proteína", price: 69, items: [
+    ["Cochinita", "Cochinita, cebolla morada, mayonesa o cream cheese"],
+    ["Huevo con queso", "Huevo, jamón, queso, mayonesa o cream cheese"],
+    ["Huevo con chorizo", "Huevo, chorizo, mayonesa o cream cheese"],
+    ["Jamón y queso crema", "Jamón y queso crema"],
+    ["Bagel sandwich", "Jamón, queso, lechuga, tomate, pepino, cebolla, mayonesa o cream cheese"],
+  ]},
+  { title: "Bagel con cream cheese", price: 49, items: [
+    ["Natural", "Cream cheese, limón, sal"],
+    ["Jalapeño", "Cream cheese, cilantro, jalapeño"],
+    ["Chipotle", "Cream cheese, chipotle, ajo"],
+    ["Concha de vainilla", "Cream cheese, canela, vainilla, azúcar"],
+    ["Fresa", "Cream cheese, fresa"],
+  ]},
+];
+
+const MIX = [
+  { title: "Cócteles", items: [
+    ["Mezcalita de jamaica", 120], ["Mezcalita de limón", 120], ["Espresso Martini", 140], ["French Martini", 140],
+    ["Mimosa", 110], ["Paloma", 120], ["Aperol Spritz", 180], ["Sangría preparada", 120],
+  ]},
+  { title: "Vinos individuales", items: [
+    ["Cabernet Sauvignon", 110, "tinto"], ["Petit Syrah", 110, "tinto"], ["Blanc de Zinfandel", 110, "blanco"], ["Moscato", 110, "blanco"],
+  ]},
+  { title: "Vinos 750 ml", items: [
+    ["Cabernet", 340, "tinto"], ["Petit Syrah", 340, "tinto"], ["Sauvignon Blanc", 340, "blanco"], ["Zinfandel", 340, "blanco"],
+  ]},
+  { title: "Cervezas", items: [
+    ["Bohemia Clara", 70], ["Bohemia Obscura", 70], ["Indio", 60], ["XX Lager", 60], ["Michelob Ultra", 60], ["Lagunitas IPA", 90],
+  ]},
+  { title: "Destilados", items: [
+    ["Buchanan’s", 170], ["Jack Daniel’s", 120], ["Don Julio 70", 170], ["Absolut", 120], ["400 Conejos", 140],
+  ]},
+  { title: "Para compartir", items: [
+    ["Tabla de quesos", 180],
+  ]},
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money = n => "$" + n;
+
+function drawBagel(cv, b) {
+  const s = 144; cv.width = s; cv.height = s;
+  const x = cv.getContext("2d"), c = s / 2;
+  // seeded random so each bagel looks the same on every load
+  let seed = b.name.length * 97; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const g = x.createRadialGradient(c - 14, c - 18, 10, c, c, 66);
+  g.addColorStop(0, b.dough); g.addColorStop(1, b.crust);
+  x.fillStyle = g; x.beginPath(); x.arc(c, c, 64, 0, Math.PI * 2); x.arc(c, c, 17, 0, Math.PI * 2, true); x.fill("evenodd");
+  const dots = b.topping === "seeds" ? 140 : b.topping === "cheese" ? 90 : b.topping === "raisins" ? 14 : 0;
+  for (let i = 0; i < dots; i++) {
+    const a = rnd() * Math.PI * 2, r = 22 + rnd() * 38, px = c + Math.cos(a) * r, py = c + Math.sin(a) * r;
+    x.save(); x.translate(px, py); x.rotate(rnd() * Math.PI);
+    if (b.topping === "seeds") { x.fillStyle = ["#f3e4c2", "#3a2a1c", "#d9b77a"][i % 3]; x.beginPath(); x.ellipse(0, 0, 2.6, 1.4, 0, 0, Math.PI * 2); x.fill(); }
+    if (b.topping === "cheese") { x.fillStyle = i % 2 ? "#f6d77e" : "#d9962f"; x.fillRect(-4, -1, 8, 2.2); }
+    if (b.topping === "raisins") { x.fillStyle = "#3b1f14"; x.beginPath(); x.ellipse(0, 0, 4.5, 3.2, 0, 0, Math.PI * 2); x.fill(); }
+    x.restore();
+  }
+  x.fillStyle = "rgba(255,255,255,.18)"; x.beginPath(); x.ellipse(c - 24, c - 28, 18, 8, -0.6, 0, Math.PI * 2); x.fill();
+}
+
+function renderBagels() {
+  return `
+    <div class="section-head"><h2>Menú de Bagels</h2><p>Elige tu tipo de bagel y después tu relleno.</p></div>
+    <section class="bases" aria-label="Tipos de bagel">
+      <h3>Elige tu tipo de bagel</h3>
+      <div class="base-list">${BASES.map((b, i) => `
+        <div class="base"><canvas data-i="${i}" aria-hidden="true"></canvas><b>${esc(b.name)}</b>
+        ${b.tag ? `<small class="${b.extra ? "extra" : ""}">${esc(b.tag)}</small>` : ""}
+        ${b.note ? `<span class="note">${esc(b.note)}</span>` : ""}</div>`).join("")}
+      </div>
+    </section>
+    ${BAGELS.map(sec => `
+      <section class="block">
+        <div class="block-head"><h3>${esc(sec.title)}</h3><span class="badge">${money(sec.price)}</span></div>
+        ${sec.items.map(([n, d]) => `<div class="item"><span class="name">${esc(n)}</span><span class="desc">${esc(d)}</span></div>`).join("")}
+      </section>`).join("")}`;
+}
+
+function renderMix() {
+  return `
+    <div class="section-head"><h2>Vinos y cócteles</h2><p>Vinos · Cócteles · Cervezas · Destilados</p></div>
+    <div class="mix-grid">${MIX.map(sec => `
+      <section class="block">
+        <div class="block-head"><h3>${esc(sec.title)}</h3></div>
+        ${sec.items.map(([n, p, t]) => `<div class="item"><span class="name">${esc(n)}${t ? ` <em>· ${esc(t)}</em>` : ""}</span><span class="price">${money(p)}</span></div>`).join("")}
+      </section>`).join("")}
+    </div>`;
+}
+
+function render(key) {
+  if (key !== "mixologia" && key !== "bagels") { document.body.dataset.view = "home"; document.querySelectorAll(".door").forEach(d => d.setAttribute("aria-selected", "false")); window.scrollTo(0, 0); return; }
+  document.body.dataset.view = key;
+  window.scrollTo(0, 0);
+  document.querySelectorAll(".door").forEach(d => d.setAttribute("aria-selected", d.dataset.k === key));
+  const panel = document.getElementById("panel");
+  panel.setAttribute("aria-labelledby", "tab-" + key);
+  panel.innerHTML = key === "bagels" ? renderBagels() : renderMix();
+  panel.style.display = "flex"; panel.style.flexDirection = "column"; panel.style.gap = "22px";
+  panel.querySelectorAll("canvas[data-i]").forEach(cv => drawBagel(cv, BASES[+cv.dataset.i]));
+  document.getElementById("foot").textContent = key === "bagels" ? "Baristi Rosarito · Bagels hechos para ti" : "Una selección para disfrutar y compartir";
+}
+
+document.querySelectorAll(".door").forEach(d => d.addEventListener("click", () => {
+  if (location.hash !== "#" + d.dataset.k) location.hash = d.dataset.k; else render(d.dataset.k);
+}));
+document.getElementById("back").addEventListener("click", () => {
+  history.pushState(null, "", location.pathname + location.search); render("");
+});
+window.addEventListener("hashchange", () => render(location.hash.slice(1)));
+render(location.hash.slice(1));
+</script>
+
+</body>
+</html>
